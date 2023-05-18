@@ -40,7 +40,7 @@ Below is a list of all the things that people need to be able to do with the C A
 
 * needs the API to be abstract and hide implementation details
 * needs specification of the API (in the same sense as in "specification of the Python language"), not only implementation
-* very useful: tests of the API to be able to test compatibility (at least with the specification)
+* very useful: tests of the API to be able to test compatibility (with the specification)
 * very useful: ABI that can be shared across Python implementations
 
 ### alternative APIs (Cython, Argument Clinic, HPy, pythoncapi-compat, ...)
