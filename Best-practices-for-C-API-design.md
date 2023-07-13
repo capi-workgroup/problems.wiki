@@ -191,7 +191,7 @@ If a function needs to return negative values, it needs to use an output paramet
 
 ### Returning `PyObject *`
 
-Prefer returning a specific type, e.g. `PyDictObject *`.
+Public API should return `PyObject *`, rather than specific types like `PyDictObject *`, to avoid excessive casting.
 
 Return `NULL` with an exception set to signal failure.
 An exception should be set **iff** the return value is `NULL`.
@@ -204,8 +204,8 @@ When breaking this rule, indicate that in the name (e.g. `Borrow`), and explicit
 
 ### `PyObject *` parameters
 
-Prefer taking a specific type, e.g. `PyDictObject *`.
-Verify such with a debug assertion, e.g. `assert(PyDict_Check(obj))`.
+Public API should take `PyObject *`, rather than specific types like `PyDictObject *`, to avoid excessive casting.
+Verify the type with a debug assertion, e.g. `assert(PyDict_Check(obj))`.
 
 All `PyObject *` parameters should be non-NULL.
 Verify this with a debug assertion, e.g. `assert(obj)`.
